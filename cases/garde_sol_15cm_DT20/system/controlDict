@@ -1,0 +1,48 @@
+FoamFile
+{
+    version 2.0; format ascii; class dictionary; location "system"; object controlDict;
+}
+application buoyantSimpleFoam;
+startFrom latestTime; startTime 0; stopAt endTime; endTime 1000;
+deltaT 1; writeControl timeStep; writeInterval 100; purgeWrite 2;
+writeFormat binary; writePrecision 8; timeFormat general; runTimeModifiable true;
+functions
+{
+    wallHeatFlux
+    {
+        type wallHeatFlux; libs (fieldFunctionObjects);
+        patches (radiator backWall floor); writeControl timeStep; writeInterval 500;
+        log true;
+    }
+    radiatorFlux   // intégrale du flux pariétal [W] sur la demi-tranche
+    {
+        type surfaceFieldValue; libs (fieldFunctionObjects);
+        regionType patch; name radiator; fields (wallHeatFlux);
+        writeFields false; writeControl timeStep; writeInterval 10; log false;
+        operation areaIntegrate;
+    }
+    wallFlux   // flux pariétal total sur le mur et le sol [W, demi-tranche]
+    {
+        type surfaceFieldValue; libs (fieldFunctionObjects);
+        regionType patch; name backWall; fields (wallHeatFlux);
+        writeFields false; writeControl timeStep; writeInterval 10; log false;
+        operation areaIntegrate;
+    }
+    
+    floorFlux
+    {
+        type surfaceFieldValue; libs (fieldFunctionObjects);
+        regionType patch; name floor; fields (wallHeatFlux);
+        writeFields false; writeControl timeStep; writeInterval 10; log false;
+        operation areaIntegrate;
+    }
+    
+    
+    
+    massOut
+    {
+        type surfaceFieldValue; libs (fieldFunctionObjects);
+        regionType patch; name top; operation sum; fields (phi);
+        writeFields false; writeControl timeStep; writeInterval 10; log false;
+    }
+}

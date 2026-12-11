@@ -1,0 +1,14 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object T; }
+dimensions [0 0 0 1 0 0 0];
+internalField uniform 293.15;
+boundaryField
+{
+    radiator { type exprFixedValue; value uniform 310.65; valueExpr #{ 308.15 + 6.250000*(pos().z() - 0.12) #}; }
+    backWall { type zeroGradient; }
+    floor { type zeroGradient; }
+    top { type inletOutlet; inletValue uniform 293.15; value uniform 293.15; }
+    front { type inletOutlet; inletValue uniform 293.15; value uniform 293.15; }
+    symFan { type symmetry; }
+    symMid { type symmetry; }
+    housing { type zeroGradient; }
+}

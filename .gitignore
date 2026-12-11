@@ -1,0 +1,11 @@
+# Calculs OpenFOAM (plusieurs Go)
+runs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Sauvegardes
+*.bak*
+*~

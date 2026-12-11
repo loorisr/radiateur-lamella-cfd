@@ -1,0 +1,8 @@
+FoamFile { version 2.0; format ascii; class dictionary; object postDict; }
+functions
+{
+    chanFlow { type surfaceFieldValue; libs (fieldFunctionObjects); regionType sampledSurface; name chan; writeFields false;
+        sampledSurfaceDict { type cuttingPlane; planeType pointAndNormal; pointAndNormalDict { point (0 0 0.90); normal (0 0 1); }
+            bounds (-1 0.0440 0.85) (1 0.1560 0.95); interpolate true; }
+        operation areaNormalIntegrate; fields (U); }
+}

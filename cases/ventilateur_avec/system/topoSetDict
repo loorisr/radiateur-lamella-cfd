@@ -1,0 +1,12 @@
+FoamFile { version 2.0; format ascii; class dictionary; object topoSetDict; }
+actions
+(
+ { name hs; type faceSet; action new; source boxToFace; box (-1 0.1798 0.6688000000000001) (0.08120000000000001 0.1802 0.8311999999999999); }
+ { name hs; type faceSet; action subtract; source cylinderAnnulusToFace; point1 (0 0.1798 0.75); point2 (0 0.1802 0.75); outerRadius 0.065; innerRadius 0.0225; }
+ { name hs; type faceSet; action add; source boxToFace; box (0.0808 0.1548 0.6688000000000001) (0.08120000000000001 0.1802 0.8311999999999999); }
+ { name hs; type faceSet; action add; source boxToFace; box (-1 0.1548 0.6688000000000001) (0.08120000000000001 0.1802 0.6692); }
+ { name hs; type faceSet; action add; source boxToFace; box (-1 0.1548 0.8308) (0.08120000000000001 0.1802 0.8311999999999999); }
+ { name housingFaces; type faceZoneSet; action new; source setToFaceZone; faceSet hs; }
+ { name fs; type cellSet; action new; source cylinderAnnulusToCell; point1 (0 0.159 0.75); point2 (0 0.178 0.75); outerRadius 0.065; innerRadius 0.0225; }
+ { name fanZone; type cellZoneSet; action new; source setToCellZone; set fs; }
+);

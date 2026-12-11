@@ -1,0 +1,7 @@
+cas,dT_log_K,T_aller_C,T_retour_C,convection_W,rayonnement_W,puissance_W,constructeur_W,ecart_constructeur_pct,iterations
+convection_DT10,9.97,31,29,185.0,96.7,281.7,235.3,19.7,1500
+convection_DT20,19.93,42,38,440.0,203.5,643.6,584.7,10.1,1500
+convection_DT30,29.9,53,47,716.9,321.1,1038.0,995.8,4.2,1500
+convection_DT40,39.87,64,56,1014.6,450.0,1464.6,1452.8,0.8,1500
+convection_DT50,49.83,75,65,1325.7,591.2,1916.9,1947.4,-1.6,1500
+convection_DT60,59.8,86,74,1643.0,745.2,2388.2,2474.1,-3.5,1500

@@ -1,0 +1,20 @@
+{
+ "pitch": 0.03,
+ "t": 0.01,
+ "depth": 0.113,
+ "H": 0.8,
+ "zb": 0.15,
+ "gapWall": 0.04,
+ "Lfront": 0.8,
+ "Htop": 2.0,
+ "Tin": 359.15,
+ "Tout": 347.15,
+ "Tamb": 293.15,
+ "RAD": true,
+ "Rwall": 4.04,
+ "Text": 278.15,
+ "EPS": 0.9,
+ "REFL": false,
+ "Rfoam": 0.05,
+ "EPS_REFL": 0.05
+}

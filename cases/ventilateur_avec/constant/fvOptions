@@ -1,0 +1,6 @@
+FoamFile { version 2.0; format ascii; class dictionary; object fvOptions; }
+fan   // air aspiré entre les ailettes et soufflé vers la pièce, 1.4 m/s mesurés sur l'anneau 130/45 mm
+{
+    type meanVelocityForce; selectionMode cellZone; cellZone fanZone; fields (U);
+    Ubar (0 1.4 0);
+}

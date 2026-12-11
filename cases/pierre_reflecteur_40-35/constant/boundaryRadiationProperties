@@ -1,0 +1,10 @@
+FoamFile
+{
+    version 2.0; format ascii; class dictionary; location "constant"; object boundaryRadiationProperties;
+}
+radiator { type opaqueDiffusive; wallAbsorptionEmissionModel { type constantAbsorption; absorptivity 0.9; emissivity 0.9; } }
+backWall { type opaqueDiffusive; wallAbsorptionEmissionModel { type constantAbsorption; absorptivity 0.9; emissivity 0.9; } }
+reflector { type opaqueDiffusive; wallAbsorptionEmissionModel { type constantAbsorption; absorptivity 0.05; emissivity 0.05; } }
+floor { type opaqueDiffusive; wallAbsorptionEmissionModel { type constantAbsorption; absorptivity 0.9; emissivity 0.9; } }
+"(front|top)" { type opaqueDiffusive; wallAbsorptionEmissionModel { type constantAbsorption; absorptivity 1.0; emissivity 1.0; } }
+"sym.*" { type opaqueDiffusive; wallAbsorptionEmissionModel { type constantAbsorption; absorptivity 0.0; emissivity 0.0; } }

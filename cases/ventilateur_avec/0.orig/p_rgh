@@ -1,0 +1,14 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object p_rgh; }
+dimensions [1 -1 -2 0 0 0 0];
+internalField uniform 1e5;
+boundaryField
+{
+    radiator { type fixedFluxPressure; value uniform 1e5; }
+    backWall { type fixedFluxPressure; value uniform 1e5; }
+    floor { type fixedFluxPressure; value uniform 1e5; }
+    top { type totalPressure; p0 uniform 1e5; rho rho; value uniform 1e5; }
+    front { type totalPressure; p0 uniform 1e5; rho rho; value uniform 1e5; }
+    symFan { type symmetry; }
+    symMid { type symmetry; }
+    housing { type fixedFluxPressure; value uniform 1e5; }
+}

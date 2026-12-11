@@ -1,0 +1,37 @@
+FoamFile
+{
+    version 2.0; format ascii; class volScalarField; location "0"; object IDefault;
+}
+dimensions [1 0 -3 0 0 0 0];
+internalField uniform 133.29;
+boundaryField
+{
+    radiator
+    {
+        type greyDiffusiveRadiation; value uniform 133.29;
+    }
+    backWall
+    {
+        type greyDiffusiveRadiation; value uniform 133.29;
+    }
+    floor
+    {
+        type greyDiffusiveRadiation; value uniform 133.29;
+    }
+    top
+    {
+        type greyDiffusiveRadiation; value uniform 133.29;
+    }
+    front
+    {
+        type greyDiffusiveRadiation; value uniform 133.29;
+    }
+    symPlate
+    {
+        type specularRadiation; patchType symmetryPlane; interpolate true; value uniform 133.29;
+    }
+    symGap
+    {
+        type specularRadiation; patchType symmetryPlane; interpolate true; value uniform 133.29;
+    }
+}

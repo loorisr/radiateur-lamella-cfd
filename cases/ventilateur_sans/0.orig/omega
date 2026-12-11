@@ -1,0 +1,14 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object omega; }
+dimensions [0 0 -1 0 0 0 0];
+internalField uniform 1;
+boundaryField
+{
+    radiator { type omegaWallFunction; value uniform 1; }
+    backWall { type omegaWallFunction; value uniform 1; }
+    floor { type omegaWallFunction; value uniform 1; }
+    top { type inletOutlet; inletValue uniform 1; value uniform 1; }
+    front { type inletOutlet; inletValue uniform 1; value uniform 1; }
+    symFan { type symmetry; }
+    symMid { type symmetry; }
+    housing { type omegaWallFunction; value uniform 1; }
+}

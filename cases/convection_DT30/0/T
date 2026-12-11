@@ -1,0 +1,39 @@
+FoamFile
+{
+    version 2.0; format ascii; class volScalarField; location "0"; object T;
+}
+dimensions [0 0 0 1 0 0 0];
+internalField uniform 293.15;
+boundaryField
+{
+    radiator
+    {
+                type exprFixedValue;   // eau 53 °C en haut -> 47 °C en bas, profil linéaire
+        value uniform 323.15;
+        valueExpr #{ 320.15 + 7.500000*(pos().z() - 0.12) #};
+    }
+    backWall
+    {
+        type zeroGradient;
+    }
+    floor
+    {
+        type zeroGradient;
+    }
+    top
+    {
+        type inletOutlet; inletValue uniform 293.15; value uniform 293.15;
+    }
+    front
+    {
+        type inletOutlet; inletValue uniform 293.15; value uniform 293.15;
+    }
+    symPlate
+    {
+        type symmetry;
+    }
+    symGap
+    {
+        type symmetry;
+    }
+}

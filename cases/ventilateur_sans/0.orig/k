@@ -1,0 +1,14 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object k; }
+dimensions [0 2 -2 0 0 0 0];
+internalField uniform 1e-4;
+boundaryField
+{
+    radiator { type kLowReWallFunction; value uniform 1e-10; }
+    backWall { type kLowReWallFunction; value uniform 1e-10; }
+    floor { type kLowReWallFunction; value uniform 1e-10; }
+    top { type inletOutlet; inletValue uniform 1e-4; value uniform 1e-4; }
+    front { type inletOutlet; inletValue uniform 1e-4; value uniform 1e-4; }
+    symFan { type symmetry; }
+    symMid { type symmetry; }
+    housing { type kLowReWallFunction; value uniform 1e-10; }
+}
