@@ -43,6 +43,12 @@ Deux séries ont été calculées, air à 20 °C :
 
 - La pente CFD est plus faible que celle du constructeur : P ∝ ΔT^1,2 dans les deux séries, contre ΔT^1,313.
 - La série B est environ 12 % sous la série A. La convection change peu (1 à 2 %) : l'écart vient du rayonnement, inférieur de 35 à 38 %.
+- Le mur isolé chauffe nettement derrière le radiateur, ce qui réduit le rayonnement. Sa température moyenne, sur 0,9 × 2 m :
+
+  | ΔT | 10 K | 20 K | 30 K | 40 K | 50 K | 60 K |
+  |---|---:|---:|---:|---:|---:|---:|
+  | Mur | 24 °C | 28 °C | 32 °C | 36 °C | 41 °C | 45 °C |
+
 - Cet écart ne mesure pas l'effet du seul mur isolé. La méthode diffère aussi : la série B compte un mur réchauffé par le radiateur, mais omet les deux flancs d'extrémité (environ 10 % de l'enveloppe).
 - L'écart de la série B au constructeur n'est donc pas une erreur du catalogue : un essai EN 442 se fait dans une cabine aux parois froides, pas devant un mur isolé.
 
@@ -63,6 +69,28 @@ Deux séries ont été calculées, air à 20 °C :
 La puissance utile est la puissance émise moins la perte *supplémentaire* du mur, c'est-à-dire la différence avec le même mur sans radiateur. Air à 20 °C, extérieur à 5 °C.
 
 Le réflecteur simulé a une émissivité de 0,05, sur 2 mm de mousse. Il limite la chaleur absorbée par le mur, mais le radiateur rayonne moins : la pièce en reçoit moins **à température d'eau égale**. Pour compenser, il faut chauffer un peu plus l'eau. Le bilan reste favorable au réflecteur : 508,9 / 481,7 = 1,056 W émis par watt utile sans réflecteur, contre 475,7 / 462,9 = 1,028 avec, soit −2,7 %. Ce chiffre est indicatif : il est proche de l'incertitude du calcul et ne couvre que ce mur en pierre, non isolé.
+
+### D'où part la chaleur
+
+Répartition à 40/35 °C devant le mur isolé (champ de la dernière itération, d'où 2 à 3 W d'écart avec les moyennes ci-dessus) :
+
+| Face | Surface | Convection | Part de la convection | Flux convectif | Rayonnement |
+|---|---:|---:|---:|---:|---:|
+| Flancs (entre ailettes) | 5,42 m² | 310 W | 84 % | 57 W/m² | 75 W |
+| Chant avant | 0,24 m² | 41 W | 11 % | 173 W/m² | 22 W |
+| Chant arrière (côté mur) | 0,24 m² | 13 W | 4 % | 55 W/m² | 9 W |
+| Dessous et dessus | 0,07 m² | 6 W | 2 % | 83 W/m² | 5 W |
+
+![Flux convectif le long de l'ailette](results/figures/flux_ailette.png)
+
+- Les flancs font l'essentiel du travail par leur surface, mais le chant avant, au contact de l'air frais, échange trois fois plus par m².
+- Le flux double au pied de l'ailette, là où l'air froid arrive par le dessous. Plus haut il reste presque constant, car l'air aspiré par l'avant renouvelle le canal sur toute la hauteur.
+
+![Température de l'air à mi-hauteur, vue de dessus](results/figures/vue_dessus.png)
+
+*Température de l'air à mi-hauteur, vue de dessus (cinq ailettes, mur en bas). L'air entre frais par l'avant (en haut) et se réchauffe en avançant vers le mur.*
+
+En haut du radiateur, 44 m³/h d'air à 33 °C montent entre les ailettes, et 64 m³/h à 30 °C entre le mur et les ailettes.
 
 ### Ventilateurs en façade, eau à 40/35 °C (exploratoire)
 
@@ -97,6 +125,10 @@ Passer de 12 à 15 cm ne change pas la convection de façon mesurable : 440 W da
 | Ventilateurs | demi-motif de 5 éléments, k-ω SST, 457 380 mailles, vitesse imposée dans l'anneau |
 
 Les puissances sont ramenées à 30 éléments (demi-tranche × 60) et moyennées sur les 300 dernières itérations, 500 pour la série A.
+
+### Convergence
+
+![Convergence des calculs](results/figures/convergence.png)
 
 ### Limites
 
@@ -170,6 +202,10 @@ Les coupes demandent un calcul terminé :
 ```bash
 pvpython scripts/export_slices.py runs/murR4_40-35 runs/coupes
 python3 scripts/plot_fields.py radiateur runs/coupes runs/champs.png
+
+# Flux par face, débit d'air et vue de dessus (cas à rayonnement couplé)
+pvpython scripts/export_radiator.py runs/murR4_40-35 runs/coupes
+python3 scripts/plot_radiator.py murR4_40-35 runs/coupes runs/figures
 ```
 
 ### Pièges rencontrés
@@ -179,6 +215,13 @@ python3 scripts/plot_fields.py radiateur runs/coupes runs/champs.png
 - Avec `IDefault = 0`, murs et sol se refroidissent sans limite au démarrage et le calcul diverge. L'initialiser à σT⁴/π.
 - Une première maille trop épaisse au sol (15 mm) rend instable le couplage entre rayonnement et température.
 - `reconstructPar` échoue sur les champs `ILambda_*` : ne reconstruire que les champs utiles.
+
+## Pistes
+
+- Réflecteur : mousse plus épaisse (5 mm), émissivité de 0,10, pose sur toute la hauteur du mur.
+- Ventilateurs : reprendre les calculs avec la géométrie définitive, un maillage plus fin et plusieurs vitesses.
+- Coupler le modèle à la température d'eau, pour un débit donné.
+- Vérifier la convergence en maillage.
 
 ## Contenu du dépôt
 

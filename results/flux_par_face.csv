@@ -1,0 +1,6 @@
+face,surface_m2,convection_W,part_convection_pct,convection_W_m2,rayonnement_W
+flancs (entre ailettes),5.42,310.1,83.7,57,74.8
+chant avant,0.24,41.5,11.2,173,22.3
+chant arrière (côté mur),0.24,13.3,3.6,55,8.9
+dessous,0.03,4.3,1.2,127,2.0
+dessus,0.03,1.3,0.4,38,3.2

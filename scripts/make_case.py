@@ -177,7 +177,7 @@ functions
     wallHeatFlux
     {{
         type wallHeatFlux; libs (fieldFunctionObjects);
-        patches (radiator backWall floor{(' reflector' if REFL else '')}); writeControl timeStep; writeInterval 500;
+        patches (radiator backWall floor{(' reflector' if REFL else '')}); writeControl writeTime;
         log true;
     }}
     radiatorFlux   // intégrale du flux pariétal [W] sur la demi-tranche

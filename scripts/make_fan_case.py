@@ -126,7 +126,7 @@ startFrom latestTime; startTime 0; stopAt endTime; endTime {os.environ.get('ENDT
 deltaT 1; writeControl timeStep; writeInterval 100; purgeWrite 2; writeFormat binary; writePrecision 8; timeFormat general; runTimeModifiable true;
 functions
 {{
-    wallHeatFlux {{ type wallHeatFlux; libs (fieldFunctionObjects); patches (radiator); writeControl timeStep; writeInterval 500; }}
+    wallHeatFlux {{ type wallHeatFlux; libs (fieldFunctionObjects); patches (radiator); writeControl writeTime; }}
     radiatorFlux {{ type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name radiator; operation areaIntegrate;
         fields (wallHeatFlux); writeFields false; writeControl timeStep; writeInterval 10; log false; }}
     fanU {{ type volFieldValue; libs (fieldFunctionObjects); regionType all; operation max; fields (U); writeFields false;

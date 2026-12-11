@@ -45,6 +45,7 @@ def coupled(case):
     useful = tot - (bare + refl - ref); d = doc(lmtd(ti, to))
     r.update(convection_W=tot - rad, rayonnement_W=rad, puissance_W=tot, perte_mur_W=bare + refl,
              perte_mur_sans_radiateur_W=ref, surperte_W=bare + refl - ref, utile_W=useful,
+             T_mur_hors_reflecteur_C=g['Text'] - 273.15 + bare*g['Rwall']/ab,
              part_utile_pct=100*useful/tot, constructeur_W=d, ecart_constructeur_pct=100*(tot/d - 1), iterations=v[-1][0])
     return r
 

@@ -35,3 +35,12 @@ for i, r in enumerate(murs):
 ax.set_yticks(range(3), names, color=INK); ax.invert_yaxis(); ax.set(xlim=(0, 760), xlabel='puissance [W]', title='Devenir de la chaleur émise, eau à 40/35 °C')
 ax.grid(axis='x', color=GRID); ax.legend(frameon=False, loc='upper center', bbox_to_anchor=(.45, -.2), ncol=2, fontsize=10)
 fig.savefig(f'{OUT}/comparaison_murs.png', dpi=140)
+
+fig, ax = plt.subplots(figsize=(8.6, 4.2), layout='constrained')
+for c, col, lab in (('pierre_40-35', ORANGE, 'Mur en pierre'), ('murR4_40-35', BLUE, 'Mur isolé R = 4'),
+                    ('pierre_reflecteur_40-35', AQUA, 'Mur en pierre + réflecteur')):
+    v = an.series(c, 'radiatorFlux')
+    ax.plot([i for i, _ in v], [an.N2*q for _, q in v], color=col, lw=2, label=lab)
+ax.set(xlabel='itération', ylabel='puissance du radiateur [W]', xlim=(0, 1200), ylim=(350, 800), title='Convergence des calculs à 40/35 °C')
+ax.grid(color=GRID); ax.legend(frameon=False)
+fig.savefig(f'{OUT}/convergence.png', dpi=140)

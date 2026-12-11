@@ -25,7 +25,7 @@ for name in "$@"; do
   "$ROOT/scripts/of.sh" "decomposePar > log.decomposePar 2>&1"
   echo "$(date +%T) $name : calcul sur $NP processus (suivi : tail -f runs/$name/log.solver)"
   "$ROOT/scripts/of.sh" "mpirun -np $NP buoyantSimpleFoam -parallel > log.solver 2>&1"
-  "$ROOT/scripts/of.sh" "reconstructPar -latestTime -fields '(T U p p_rgh)' > log.reconstructPar 2>&1"
+  "$ROOT/scripts/of.sh" "reconstructPar -latestTime -fields '(T U p p_rgh wallHeatFlux qr)' > log.reconstructPar 2>&1"
   echo "$(date +%T) $name : terminé, $(grep -a '^Time =' log.solver | tail -1)"
   cd "$ROOT"
 done
